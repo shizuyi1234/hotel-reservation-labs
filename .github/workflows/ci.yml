@@ -1,0 +1,30 @@
+name: Hotel Reservation CI
+
+on:
+  push:
+    branches: [main, lab4]
+  pull_request:
+    branches: [main, lab4]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  unit-and-integration:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    defaults:
+      run:
+        working-directory: lab4
+    steps:
+      - name: Checkout project
+        uses: actions/checkout@v4
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Compile project modules
+        run: python -m compileall -q hotel
+      - name: Run unit, regression and integration tests
+        run: python -m unittest discover -s tests -v
